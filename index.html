@@ -1,0 +1,24 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Monitor DroidCam</title>
+</head>
+<body>
+    <h1>Live Monitoring</h1>
+    <img id="video-stream" src="" alt="Live Stream" style="width: 100%; max-width: 720px; border: 2px solid #000;" />
+
+    <script>
+        const img = document.getElementById('video-stream');
+        // Sesuaikan dengan domain/WSS Anda nantinya
+        const ws = new WebSocket('ws://localhost:3000'); 
+        
+        ws.onmessage = (event) => {
+            // Mengubah blob/binary dari websocket menjadi URL objek gambar
+            const blob = new Blob([event.data], { type: 'image/jpeg' });
+            img.src = URL.createObjectURL(blob);
+        };
+    </script>
+</body>
+</html>
